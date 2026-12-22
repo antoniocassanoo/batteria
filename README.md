@@ -1,0 +1,77 @@
+![Battery](grafica/copertina.png)
+
+**English** · [Italiano](README.it.md)
+
+Battery is an Android app that shows where your phone's charge goes: how many mAh each app and each component used, with the screen on and off, and what keeps the phone awake while you are not using it.
+
+It works on any phone with Android 10 or later. No account, no ads, and no Internet permission: everything it reads stays on the phone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="grafica/schermate/en-scuro.webp">
+  <img alt="The five screens: Now, Apps, Components, History, Wakeups" src="grafica/schermate/en-chiaro.webp">
+</picture>
+
+<sub>The screenshots use sample data; the apps shown do not exist.</sub>
+
+## What it shows
+
+- **Now**: current in mA, once a second, with power, voltage, temperature, charge in mAh and time left.
+- **Apps**: mAh for each app, split into CPU, screen, mobile network, video, camera, Bluetooth, audio, GPS and more. Tap an app to see its network traffic, its alarms and what it did in the background.
+- **Components**: the same numbers for the whole phone, and which apps used each component.
+- **History**: charge, average current and temperature over time, with the periods when the screen was on or the phone was charging. Touch the chart to read a moment.
+- **Wakeups**: the apps, alarms, kernel activity and signals that kept the phone from sleeping.
+
+The interface is in English and Italian, in light and dark.
+
+## Install
+
+Download the APK from the [latest release](../../releases/latest), open it on the phone and allow the installation.
+
+## Three levels of detail
+
+| | What you get | What to do |
+|---|---|---|
+| **Right away** | Now and History | Nothing |
+| **Estimate** | mAh for each app, estimated from the charge used while it was on screen | Turn on usage access for Battery: the app takes you to the right setting |
+| **Full data** | The mAh Android counts for every app and component, plus Wakeups | Run one command from a computer, once. No root |
+
+### Turn on full data
+
+1. On the phone, open **Settings › About phone** and tap the build number seven times. Then, in **Developer options**, turn on **USB debugging**.
+   - Xiaomi, Redmi and Poco: also turn on **USB debugging (Security settings)**.
+   - Oppo, OnePlus and realme: also turn on **Disable permission monitoring**.
+2. On the computer, install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools), connect the phone with a cable and accept the prompt on its screen.
+3. Run:
+
+```
+adb shell "pm grant app.batteria.dettaglio android.permission.DUMP; pm grant app.batteria.dettaglio android.permission.BATTERY_STATS; pm grant app.batteria.dettaglio android.permission.PACKAGE_USAGE_STATS; pm grant app.batteria.dettaglio android.permission.INTERACT_ACROSS_USERS"
+```
+
+The permissions survive restarts and app updates. You can turn USB debugging off again afterwards.
+
+## Good to know
+
+- Full data comes from Android's own battery statistics. How detailed they are depends on the Android version and on the phone maker: older versions do not split usage between screen on and off, and some phones do not report every component.
+- Android restarts its statistics after a full charge. History keeps the app's own readings too, one about every 15 minutes, taken when the phone is already awake.
+- The estimate only counts apps while they are on screen. Everything else goes under "Screen off and system".
+- Tested on a phone with Android 17 and on emulators with Android 12 and 14.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| `DUMP`, `BATTERY_STATS`, `INTERACT_ACROSS_USERS` | Read Android's battery statistics. Only granted from a computer |
+| `PACKAGE_USAGE_STATS` | Know which app was on screen, and when |
+| `QUERY_ALL_PACKAGES` | Show app names and icons |
+| `RECEIVE_BOOT_COMPLETED` | Resume the 15-minute readings after a restart |
+
+## Build
+
+You need JDK 17 and the Android SDK (platform 37). The app is written in Java and uses no external libraries.
+
+```
+cd app
+./gradlew assembleDebug
+```
+
+The APK is in `app/app/build/outputs/apk/debug/`.

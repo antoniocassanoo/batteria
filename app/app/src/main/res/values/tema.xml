@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="carta">#F2F2F7</color>
+    <style name="Base" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/carta</item>
+        <item name="android:colorAccent">#0064D6</item>
+    </style>
+    <style name="Tema" parent="Base" />
+</resources>

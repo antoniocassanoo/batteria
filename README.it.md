@@ -1,0 +1,77 @@
+![Batteria](grafica/copertina.png)
+
+[English](README.md) · **Italiano**
+
+Batteria è un'app Android che mostra dove va la carica del telefono: quanti mAh ha usato ogni app e ogni componente, a schermo acceso e spento, e chi tiene sveglio il telefono mentre non lo usi.
+
+Funziona su qualsiasi telefono con Android 10 o successivo. Niente account, niente pubblicità e nessun permesso per Internet: quello che legge resta nel telefono.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="grafica/schermate/it-scuro.webp">
+  <img alt="Le cinque schermate: Adesso, App, Componenti, Storico, Risvegli" src="grafica/schermate/it-chiaro.webp">
+</picture>
+
+<sub>Le schermate usano dati di esempio; le app che si vedono non esistono.</sub>
+
+## Cosa mostra
+
+- **Adesso**: la corrente in mA, una volta al secondo, con potenza, tensione, temperatura, carica in mAh e autonomia.
+- **App**: i mAh di ogni app, divisi tra CPU, schermo, rete mobile, video, fotocamera, Bluetooth, audio, GPS e altro. Tocca un'app per vedere il traffico di rete, le sveglie e cosa ha fatto in background.
+- **Componenti**: gli stessi numeri per tutto il telefono, e quali app hanno usato ogni componente.
+- **Storico**: carica, corrente media e temperatura nel tempo, con i periodi a schermo acceso e in carica. Tocca il grafico per leggere un momento preciso.
+- **Risvegli**: le app, le sveglie, il kernel e i segnali che non hanno lasciato dormire il telefono.
+
+L'interfaccia è in italiano e in inglese, chiara e scura.
+
+## Installazione
+
+Scarica l'APK dall'[ultima versione](../../releases/latest), aprilo sul telefono e consenti l'installazione.
+
+## Tre livelli di dettaglio
+
+| | Cosa vedi | Cosa fare |
+|---|---|---|
+| **Subito** | Adesso e Storico | Niente |
+| **Stima** | I mAh di ogni app, stimati dalla carica usata mentre era sullo schermo | Attiva l'accesso ai dati di utilizzo per Batteria: l'app ti porta all'impostazione giusta |
+| **Dati completi** | I mAh che Android conta per ogni app e componente, e i Risvegli | Esegui un comando dal computer, una volta sola. Niente root |
+
+### Attivare i dati completi
+
+1. Sul telefono apri **Impostazioni › Informazioni sul telefono** e tocca sette volte il numero di build. Poi, in **Opzioni sviluppatore**, attiva **Debug USB**.
+   - Xiaomi, Redmi e Poco: attiva anche **Debug USB (Impostazioni di sicurezza)**.
+   - Oppo, OnePlus e realme: attiva anche **Disattiva monitoraggio autorizzazioni**.
+2. Sul computer installa [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools), collega il telefono con il cavo e accetta la richiesta sullo schermo.
+3. Esegui:
+
+```
+adb shell "pm grant app.batteria.dettaglio android.permission.DUMP; pm grant app.batteria.dettaglio android.permission.BATTERY_STATS; pm grant app.batteria.dettaglio android.permission.PACKAGE_USAGE_STATS; pm grant app.batteria.dettaglio android.permission.INTERACT_ACROSS_USERS"
+```
+
+I permessi restano dopo un riavvio e dopo gli aggiornamenti dell'app. Finito, puoi disattivare di nuovo il debug USB.
+
+## Da sapere
+
+- I dati completi vengono dalle statistiche della batteria di Android. Il dettaglio dipende dalla versione di Android e dal produttore: le versioni più vecchie non dividono tra schermo acceso e spento, e alcuni telefoni non riportano tutti i componenti.
+- Android azzera le sue statistiche dopo una carica completa. Lo Storico conserva anche le letture dell'app, una ogni 15 minuti circa, fatte quando il telefono è già sveglio.
+- La stima conta le app solo mentre sono sullo schermo. Tutto il resto va sotto «Schermo spento e sistema».
+- Provata su un telefono con Android 17 e su emulatori con Android 12 e 14.
+
+## Permessi
+
+| Permesso | Perché |
+|---|---|
+| `DUMP`, `BATTERY_STATS`, `INTERACT_ACROSS_USERS` | Leggere le statistiche della batteria di Android. Si danno solo da un computer |
+| `PACKAGE_USAGE_STATS` | Sapere quale app era sullo schermo, e quando |
+| `QUERY_ALL_PACKAGES` | Mostrare nomi e icone delle app |
+| `RECEIVE_BOOT_COMPLETED` | Riprendere le letture ogni 15 minuti dopo un riavvio |
+
+## Compilare
+
+Servono JDK 17 e l'Android SDK (piattaforma 37). L'app è scritta in Java e non usa librerie esterne.
+
+```
+cd app
+./gradlew assembleDebug
+```
+
+L'APK è in `app/app/build/outputs/apk/debug/`.

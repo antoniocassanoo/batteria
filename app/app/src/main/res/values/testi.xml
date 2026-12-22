@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Battery</string>
+    <string name="now" formatted="false">"Now"</string>
+    <string name="apps" formatted="false">"Apps"</string>
+    <string name="components" formatted="false">"Components"</string>
+    <string name="history" formatted="false">"History"</string>
+    <string name="wakeups" formatted="false">"Wakeups"</string>
+    <string name="refresh" formatted="false">"Refresh"</string>
+    <string name="reading" formatted="false">"Reading…"</string>
+    <string name="reading_system_statistics" formatted="false">"Reading system statistics…"</string>
+    <string name="could_not_read" formatted="false">"Could not read: "</string>
+    <string name="on_battery" formatted="false">" on battery"</string>
+    <string name="all" formatted="false">"All"</string>
+    <string name="screen_on" formatted="false">"Screen on"</string>
+    <string name="screen_off" formatted="false">"Screen off"</string>
+    <string name="other" formatted="false">"Other"</string>
+    <string name="screen" formatted="false">"Screen"</string>
+    <string name="mobile_network" formatted="false">"Mobile network"</string>
+    <string name="video" formatted="false">"Video"</string>
+    <string name="camera" formatted="false">"Camera"</string>
+    <string name="sensors" formatted="false">"Sensors"</string>
+    <string name="phone_calls" formatted="false">"Phone calls"</string>
+    <string name="always_on_display" formatted="false">"Always-on display"</string>
+    <string name="flashlight" formatted="false">"Flashlight"</string>
+    <string name="memory" formatted="false">"Memory"</string>
+    <string name="idle" formatted="false">"Idle"</string>
+    <string name="accelerometer" formatted="false">"Accelerometer"</string>
+    <string name="sensor_no" formatted="false">"Sensor no. "</string>
+    <string name="dual" formatted="false">" (dual)"</string>
+    <string name="screen_off_and_system" formatted="false">"Screen off and system"</string>
+    <string name="system_uid" formatted="false">"System, UID "</string>
+    <string name="unattributed_traffic" formatted="false">"Unattributed traffic"</string>
+    <string name="isolated_process" formatted="false">"Isolated process"</string>
+    <string name="system_service" formatted="false">"System service"</string>
+    <string name="removed_app" formatted="false">"Removed app"</string>
+    <string name="and_others" formatted="false">" and %d more"</string>
+    <string name="linux_kernel" formatted="false">"Linux kernel"</string>
+    <string name="android_system" formatted="false">"Android system"</string>
+    <string name="phone_and_mobile_network" formatted="false">"Phone and mobile network"</string>
+    <string name="graphics" formatted="false">"Graphics"</string>
+    <string name="media_server" formatted="false">"Media server"</string>
+    <string name="key_store" formatted="false">"Key store"</string>
+    <string name="system_log_logd" formatted="false">"System log (logd)"</string>
+    <string name="media_extractor" formatted="false">"Media extractor"</string>
+    <string name="audio_server" formatted="false">"Audio server"</string>
+    <string name="video_and_audio_codecs" formatted="false">"Video and audio codecs"</string>
+    <string name="camera_server" formatted="false">"Camera server"</string>
+    <string name="system_statistics" formatted="false">"System statistics"</string>
+    <string name="secure_element" formatted="false">"Secure element"</string>
+    <string name="memory_lmkd" formatted="false">"Memory (lmkd)"</string>
+    <string name="network_modules" formatted="false">"Network modules"</string>
+    <string name="min" formatted="false">" min "</string>
+    <string name="min_2" formatted="false">" min"</string>
+    <string name="once" formatted="false">"once"</string>
+    <string name="col_times" formatted="false">" times"</string>
+    <string name="current" formatted="false">"Current "</string>
+    <string name="milliamps" formatted="false">" milliamps, "</string>
+    <string name="charging" formatted="false">"charging"</string>
+    <string name="discharging" formatted="false">"discharging"</string>
+    <string name="charging_2" formatted="false">"Charging"</string>
+    <string name="discharging_2" formatted="false">"Discharging"</string>
+    <string name="current_2" formatted="false">"Current"</string>
+    <string name="this_phone_does_not_report_current" formatted="false">"This phone does not report current"</string>
+    <string name="average_over" formatted="false">"Average over "</string>
+    <string name="seconds" formatted="false">" seconds: "</string>
+    <string name="n_2_minutes_ago" formatted="false">"2 minutes ago"</string>
+    <string name="now_2" formatted="false">"now"</string>
+    <string name="power" formatted="false">"Power"</string>
+    <string name="voltage" formatted="false">"Voltage"</string>
+    <string name="temperature" formatted="false">"Temperature"</string>
+    <string name="charge_in_the_battery" formatted="false">"Charge in the battery"</string>
+    <string name="until_fully_charged" formatted="false">"Until fully charged"</string>
+    <string name="power_source" formatted="false">"Power source"</string>
+    <string name="time_left_your_usage" formatted="false">"Time left, your usage"</string>
+    <string name="time_left_at_this_rate" formatted="false">"Time left at this rate"</string>
+    <string name="not_available" formatted="false">"not available"</string>
+    <string name="not_estimated_yet" formatted="false">"not estimated yet"</string>
+    <string name="measuring" formatted="false">"measuring…"</string>
+    <string name="full" formatted="false">"full"</string>
+    <string name="charger" formatted="false">"charger"</string>
+    <string name="wireless" formatted="false">"wireless"</string>
+    <string name="dock" formatted="false">"dock"</string>
+    <string name="none" formatted="false">"none"</string>
+    <string name="of_this_list_2" formatted="false">" of this list"</string>
+    <string name="in_use" formatted="false">" in use, "</string>
+    <string name="in_background" formatted="false">" in background"</string>
+    <string name="on_screen" formatted="false">" on screen"</string>
+    <string name="on_screen_2" formatted="false">"On screen"</string>
+    <string name="switch_to_full_data" formatted="false">"Switch to full data"</string>
+    <string name="estimate_the_charge_used_split_among_the" formatted="false">"Estimate: the charge used, split among the apps that were on screen."</string>
+    <string name="for_now_screen_time_over_the_last_24_hou" formatted="false">"For now, screen time over the last 24 hours. The mAh values appear after about an hour of readings on battery."</string>
+    <string name="solid_screen_on" formatted="false">"solid: screen on"</string>
+    <string name="light_screen_off" formatted="false">"light: screen off"</string>
+    <string name="active_for" formatted="false">", active for "</string>
+    <string name="active_for_2" formatted="false">"\nactive for "</string>
+    <string name="mah_not_tied_to_apps" formatted="false">" mAh not tied to apps"</string>
+    <string name="unattributed" formatted="false">"Unattributed"</string>
+    <string name="the_system_does_not_say_to_what" formatted="false">"%, the system does not say to what"</string>
+    <string name="on_this_phone_android_does_not_report_wi" formatted="false">"On this phone Android does not report Wi-Fi usage: it may be part of “Unattributed”."</string>
+    <string name="total" formatted="false">"Total"</string>
+    <string name="estimated_by_the_system" formatted="false">"Estimated by the system"</string>
+    <string name="measured_by_the_battery" formatted="false">"Measured by the battery"</string>
+    <string name="of_which_with_screen_off" formatted="false">"of which with screen off"</string>
+    <string name="battery_capacity" formatted="false">"Battery capacity"</string>
+    <string name="n_6_hours" formatted="false">"6 hours"</string>
+    <string name="n_24_hours" formatted="false">"24 hours"</string>
+    <string name="n_3_days" formatted="false">"3 days"</string>
+    <string name="history_starts_now" formatted="false">"History starts now"</string>
+    <string name="the_app_records_a_point_about_every_15_m" formatted="false">"The app records a point about every 15 minutes."</string>
+    <string name="charge" formatted="false">"Charge"</string>
+    <string name="touch_the_chart" formatted="false">"Touch the chart"</string>
+    <string name="to_read_the_values_at_a_given_moment" formatted="false">"to read the values at a given moment"</string>
+    <string name="no_data" formatted="false">"no data"</string>
+    <string name="ma_charging" formatted="false">" mA charging, "</string>
+    <string name="how_long_each_app_kept_the_phone_from_sl" formatted="false">"How long each app kept the phone from sleeping (partial wakelocks)."</string>
+    <string name="how_many_times_each_app_woke_the_phone_w" formatted="false">"How many times each app woke the phone with a scheduled alarm."</string>
+    <string name="the_parts_of_the_system_below_the_apps_t" formatted="false">"The parts of the system, below the apps, that kept the CPU on (kernel wakelocks)."</string>
+    <string name="the_signals_that_interrupted_the_phone_s" formatted="false">"The signals that interrupted the phone\'s sleep, with the name the kernel uses."</string>
+    <string name="alarms" formatted="false">"Alarms"</string>
+    <string name="causes" formatted="false">"Causes"</string>
+    <string name="with_the_screen_off_the_phone_stayed_awa" formatted="false">"With the screen off, the phone stayed awake "</string>
+    <string name="of_the_time" formatted="false">"% of the time."</string>
+    <string name="mostly" formatted="false">"mostly "</string>
+    <string name="alarm" formatted="false">"alarm"</string>
+    <string name="alarms_2" formatted="false">"alarms"</string>
+    <string name="col_time" formatted="false">"time"</string>
+    <string name="col_times_2" formatted="false">"times"</string>
+    <string name="sleep_aborted_before_it_started" formatted="false">"Sleep aborted before it started"</string>
+    <string name="modem_mobile_network" formatted="false">"Modem, mobile network"</string>
+    <string name="sensor_processor_scp" formatted="false">"Sensor processor (SCP)"</string>
+    <string name="system_clock" formatted="false">"System clock"</string>
+    <string name="other_signal" formatted="false">"Other signal"</string>
+    <string name="back" formatted="false">"‹ Back"</string>
+    <string name="of_a_full_battery" formatted="false">"% of a full battery\n"</string>
+    <string name="of_all_usage" formatted="false">"% of all usage"</string>
+    <string name="what_it_used" formatted="false">"What it used"</string>
+    <string name="col_on" formatted="false">"on"</string>
+    <string name="col_off" formatted="false">"off"</string>
+    <string name="total_2" formatted="false">"total"</string>
+    <string name="on_and_off_refer_to_the_screen_the_total" formatted="false">"On and off refer to the screen. The total also includes time spent charging."</string>
+    <string name="what_state_it_was_in" formatted="false">"What state it was in"</string>
+    <string name="col_time_2" formatted="false">"time"</string>
+    <string name="in_the_foreground" formatted="false">"In the foreground"</string>
+    <string name="service_with_a_notification" formatted="false">"Service with a notification"</string>
+    <string name="in_background_2" formatted="false">"In background"</string>
+    <string name="idle_in_memory" formatted="false">"Idle in memory"</string>
+    <string name="screen_usage_is_not_split_among_these_st" formatted="false">"Screen usage is not split among these states, so they add up to less than the total."</string>
+    <string name="the_system_has_no_data_for_this_app" formatted="false">"The system has no data for this app."</string>
+    <string name="network" formatted="false">"Network"</string>
+    <string name="received" formatted="false">"received"</string>
+    <string name="sent" formatted="false">"sent"</string>
+    <string name="mobile_radio_on" formatted="false">"Mobile radio on"</string>
+    <string name="what_keeps_it_awake" formatted="false">"What keeps it awake"</string>
+    <string name="scheduled_alarms" formatted="false">"Scheduled alarms"</string>
+    <string name="background_jobs" formatted="false">"Background jobs"</string>
+    <string name="processes_cpu_time" formatted="false">"Processes, CPU time"</string>
+    <string name="and" formatted="false">"and "</string>
+    <string name="smaller_ones" formatted="false">" smaller ones"</string>
+    <string name="with_screen_on" formatted="false">"With screen on"</string>
+    <string name="with_screen_off" formatted="false">"With screen off"</string>
+    <string name="the_system_does_not_attribute_it_to_any" formatted="false">"The system does not attribute it to any app."</string>
+    <string name="apps_that_used_it" formatted="false">"Apps that used it"</string>
+    <string name="legend" formatted="false">"Legend: "</string>
+    <string name="an_estimate_right_away" formatted="false">"An estimate, right away"</string>
+    <string name="the_app_measures_how_much_charge_is_used" formatted="false">"The app measures how much charge is used and splits it among the apps you use. It needs usage access: in the list that opens, turn on “Battery”."</string>
+    <string name="open_settings" formatted="false">"Open settings"</string>
+    <string name="full_data" formatted="false">"Full data"</string>
+    <string name="the_mah_android_counts_for_every_app_and" formatted="false">"The mAh Android counts for every app and component, and what keeps the phone awake. Turned on once from a computer, no root."</string>
+    <string name="how_to_turn_it_on" formatted="false">"How to turn it on"</string>
+    <string name="now_and_history_work_without_it_too" formatted="false">"Now and History work without it too."</string>
+    <string name="full_data_2" formatted="false">"Full data"</string>
+    <string name="android_already_counts_the_mah_used_by_e" formatted="false">"Android already counts the mAh used by every app and component, but only shows them to apps that get a permission from a computer. You do it once, and no root is needed."</string>
+    <string name="n_1_on_the_phone" formatted="false">"1. On the phone"</string>
+    <string name="in_settings_under_about_phone_tap_the_bu" formatted="false">"In Settings, under “About phone”, tap the build number seven times. Then, in “Developer options”, turn on “USB debugging”."</string>
+    <string name="xiaomi_redmi_and_poco_also_turn_on_usb_d" formatted="false">"Xiaomi, Redmi and Poco: also turn on “USB debugging (Security settings)”. Oppo, OnePlus and realme: turn on “Disable permission monitoring”."</string>
+    <string name="n_2_on_the_computer" formatted="false">"2. On the computer"</string>
+    <string name="install_android_platform_tools_connect_t" formatted="false">"Install Android Platform Tools, connect the phone with a cable, accept the prompt on the screen and run this command:"</string>
+    <string name="copy_the_command" formatted="false">"Copy the command"</string>
+    <string name="n_3_check" formatted="false">"3. Check"</string>
+    <string name="granted" formatted="false">"granted"</string>
+    <string name="missing" formatted="false">"missing"</string>
+    <string name="the_app_cannot_use_the_internet_what_it" formatted="false">"The app cannot use the Internet: what it reads stays on the phone."</string>
+    <string name="from" formatted="false">"From "</string>
+    <string name="on_app" formatted="false">" on "</string>
+    <string name="out_of" formatted="false">" of "</string>
+    <string name="which_is" formatted="false">", "</string>
+    <string name="days">" d"</string>
+    <string name="average_current_while_discharging">"Average current while discharging, mA"</string>
+    <string name="and_one_more">" and one more"</string>
+</resources>

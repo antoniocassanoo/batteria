@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+// La chiave di firma sta fuori dal repository: senza, si compila lo stesso con la chiave di prova.
+def firma = new Properties()
+def fileFirma = rootProject.file('../chiave/firma.properties')
+if (fileFirma.exists()) fileFirma.withInputStream { firma.load(it) }
+
+android {
+    namespace 'app.batteria.dettaglio'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'app.batteria.dettaglio'
+        minSdk 29
+        targetSdk 37
+        versionCode 3
+        versionName '1.1'
+    }
+    androidResources { generateLocaleConfig true }
+    signingConfigs {
+        if (fileFirma.exists()) nostra {
+            storeFile rootProject.file("../chiave/${firma.file}")
+            storePassword firma.password
+            keyAlias firma.alias
+            keyPassword firma.password
+        }
+    }
+    buildTypes {
+        debug { if (fileFirma.exists()) signingConfig signingConfigs.nostra }
+        release {
+            minifyEnabled false
+            if (fileFirma.exists()) signingConfig signingConfigs.nostra
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { disable 'ProtectedPermissions', 'QueryAllPackagesPermission' }
+}

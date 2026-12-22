@@ -1,0 +1,20 @@
+# Nel repository entra solo quello elencato qui: dati personali, chiave di firma e appunti restano fuori.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README.it.md
+!/app/
+!/grafica/
+!/prove/
+/prove/*
+!/prove/*.sh
+!/prove/*.py
+!/prove/*.java
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+firma.properties
+*.apk

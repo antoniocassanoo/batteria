@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Batteria</string>
+    <string name="now" formatted="false">"Adesso"</string>
+    <string name="apps" formatted="false">"App"</string>
+    <string name="components" formatted="false">"Componenti"</string>
+    <string name="history" formatted="false">"Storico"</string>
+    <string name="wakeups" formatted="false">"Risvegli"</string>
+    <string name="refresh" formatted="false">"Rileggi"</string>
+    <string name="reading" formatted="false">"Leggo…"</string>
+    <string name="reading_system_statistics" formatted="false">"Leggo le statistiche del sistema…"</string>
+    <string name="could_not_read" formatted="false">"Lettura non riuscita: "</string>
+    <string name="on_battery" formatted="false">" a batteria"</string>
+    <string name="all" formatted="false">"Tutto"</string>
+    <string name="screen_on" formatted="false">"Schermo acceso"</string>
+    <string name="screen_off" formatted="false">"Schermo spento"</string>
+    <string name="other" formatted="false">"Altro"</string>
+    <string name="screen" formatted="false">"Schermo"</string>
+    <string name="mobile_network" formatted="false">"Rete mobile"</string>
+    <string name="video" formatted="false">"Video"</string>
+    <string name="camera" formatted="false">"Fotocamera"</string>
+    <string name="sensors" formatted="false">"Sensori"</string>
+    <string name="phone_calls" formatted="false">"Telefonate"</string>
+    <string name="always_on_display" formatted="false">"Schermo sempre attivo"</string>
+    <string name="flashlight" formatted="false">"Torcia"</string>
+    <string name="memory" formatted="false">"Memoria"</string>
+    <string name="idle" formatted="false">"A riposo"</string>
+    <string name="accelerometer" formatted="false">"Accelerometro"</string>
+    <string name="sensor_no" formatted="false">"Sensore n. "</string>
+    <string name="dual" formatted="false">" (doppia)"</string>
+    <string name="screen_off_and_system" formatted="false">"Schermo spento e sistema"</string>
+    <string name="system_uid" formatted="false">"Sistema, UID "</string>
+    <string name="unattributed_traffic" formatted="false">"Traffico non attribuito"</string>
+    <string name="isolated_process" formatted="false">"Processo isolato"</string>
+    <string name="system_service" formatted="false">"Servizio di sistema"</string>
+    <string name="removed_app" formatted="false">"App rimossa"</string>
+    <string name="and_others" formatted="false">" e altri %d"</string>
+    <string name="linux_kernel" formatted="false">"Kernel Linux"</string>
+    <string name="android_system" formatted="false">"Sistema Android"</string>
+    <string name="phone_and_mobile_network" formatted="false">"Telefono e rete mobile"</string>
+    <string name="graphics" formatted="false">"Grafica"</string>
+    <string name="media_server" formatted="false">"Server multimediale"</string>
+    <string name="key_store" formatted="false">"Archivio chiavi"</string>
+    <string name="system_log_logd" formatted="false">"Registro di sistema (logd)"</string>
+    <string name="media_extractor" formatted="false">"Estrazione media"</string>
+    <string name="audio_server" formatted="false">"Server audio"</string>
+    <string name="video_and_audio_codecs" formatted="false">"Codec video e audio"</string>
+    <string name="camera_server" formatted="false">"Server fotocamera"</string>
+    <string name="system_statistics" formatted="false">"Statistiche di sistema"</string>
+    <string name="secure_element" formatted="false">"Elemento sicuro"</string>
+    <string name="memory_lmkd" formatted="false">"Memoria (lmkd)"</string>
+    <string name="network_modules" formatted="false">"Moduli di rete"</string>
+    <string name="min" formatted="false">" min "</string>
+    <string name="min_2" formatted="false">" min"</string>
+    <string name="once" formatted="false">"1 volta"</string>
+    <string name="col_times" formatted="false">" volte"</string>
+    <string name="current" formatted="false">"Corrente "</string>
+    <string name="milliamps" formatted="false">" milliampere, "</string>
+    <string name="charging" formatted="false">"in carica"</string>
+    <string name="discharging" formatted="false">"in scarica"</string>
+    <string name="charging_2" formatted="false">"In carica"</string>
+    <string name="discharging_2" formatted="false">"In scarica"</string>
+    <string name="current_2" formatted="false">"Corrente"</string>
+    <string name="this_phone_does_not_report_current" formatted="false">"Il telefono non comunica la corrente"</string>
+    <string name="average_over" formatted="false">"Media di "</string>
+    <string name="seconds" formatted="false">" secondi: "</string>
+    <string name="n_2_minutes_ago" formatted="false">"2 minuti fa"</string>
+    <string name="now_2" formatted="false">"ora"</string>
+    <string name="power" formatted="false">"Potenza"</string>
+    <string name="voltage" formatted="false">"Tensione"</string>
+    <string name="temperature" formatted="false">"Temperatura"</string>
+    <string name="charge_in_the_battery" formatted="false">"Carica nella batteria"</string>
+    <string name="until_fully_charged" formatted="false">"Alla carica completa"</string>
+    <string name="power_source" formatted="false">"Alimentazione"</string>
+    <string name="time_left_your_usage" formatted="false">"Autonomia con il tuo uso"</string>
+    <string name="time_left_at_this_rate" formatted="false">"Autonomia a questo ritmo"</string>
+    <string name="not_available" formatted="false">"non disponibile"</string>
+    <string name="not_estimated_yet" formatted="false">"non ancora stimata"</string>
+    <string name="measuring" formatted="false">"misuro…"</string>
+    <string name="full" formatted="false">"carica"</string>
+    <string name="charger" formatted="false">"caricatore"</string>
+    <string name="wireless" formatted="false">"senza fili"</string>
+    <string name="dock" formatted="false">"base"</string>
+    <string name="none" formatted="false">"nessuna"</string>
+    <string name="of_this_list_2" formatted="false">" di questo elenco"</string>
+    <string name="in_use" formatted="false">" in uso, "</string>
+    <string name="in_background" formatted="false">" in background"</string>
+    <string name="on_screen" formatted="false">" sullo schermo"</string>
+    <string name="on_screen_2" formatted="false">"Sullo schermo"</string>
+    <string name="switch_to_full_data" formatted="false">"Passa ai dati completi"</string>
+    <string name="estimate_the_charge_used_split_among_the" formatted="false">"Stima: la carica che se n\'è andata, divisa tra le app che erano sullo schermo."</string>
+    <string name="for_now_screen_time_over_the_last_24_hou" formatted="false">"Per ora c\'è il tempo sullo schermo nelle ultime 24 ore. I mAh arrivano dopo circa un\'ora di letture a batteria."</string>
+    <string name="solid_screen_on" formatted="false">"pieno: a schermo acceso"</string>
+    <string name="light_screen_off" formatted="false">"chiaro: a schermo spento"</string>
+    <string name="active_for" formatted="false">", in funzione "</string>
+    <string name="active_for_2" formatted="false">"\nin funzione "</string>
+    <string name="mah_not_tied_to_apps" formatted="false">" mAh non legati ad app"</string>
+    <string name="unattributed" formatted="false">"Non attribuito"</string>
+    <string name="the_system_does_not_say_to_what" formatted="false">"%, il sistema non dice a che cosa"</string>
+    <string name="on_this_phone_android_does_not_report_wi" formatted="false">"Android su questo telefono non dà il consumo del Wi-Fi: può essere compreso in «Non attribuito»."</string>
+    <string name="total" formatted="false">"Totale"</string>
+    <string name="estimated_by_the_system" formatted="false">"Stimato dal sistema"</string>
+    <string name="measured_by_the_battery" formatted="false">"Misurato dalla batteria"</string>
+    <string name="of_which_with_screen_off" formatted="false">"di cui a schermo spento"</string>
+    <string name="battery_capacity" formatted="false">"Capacità della batteria"</string>
+    <string name="n_6_hours" formatted="false">"6 ore"</string>
+    <string name="n_24_hours" formatted="false">"24 ore"</string>
+    <string name="n_3_days" formatted="false">"3 giorni"</string>
+    <string name="history_starts_now" formatted="false">"Lo storico comincia adesso"</string>
+    <string name="the_app_records_a_point_about_every_15_m" formatted="false">"L\'app segna un punto circa ogni quarto d\'ora."</string>
+    <string name="charge" formatted="false">"Carica"</string>
+    <string name="touch_the_chart" formatted="false">"Tocca il grafico"</string>
+    <string name="to_read_the_values_at_a_given_moment" formatted="false">"per leggere i valori in un momento preciso"</string>
+    <string name="no_data" formatted="false">"nessun dato"</string>
+    <string name="ma_charging" formatted="false">" mA in carica, "</string>
+    <string name="how_long_each_app_kept_the_phone_from_sl" formatted="false">"Quanto tempo ogni app ha impedito al telefono di dormire (wakelock parziali)."</string>
+    <string name="how_many_times_each_app_woke_the_phone_w" formatted="false">"Quante volte ogni app ha svegliato il telefono con una sveglia programmata."</string>
+    <string name="the_parts_of_the_system_below_the_apps_t" formatted="false">"Le parti del sistema, sotto alle app, che hanno tenuto accesa la CPU (wakelock del kernel)."</string>
+    <string name="the_signals_that_interrupted_the_phone_s" formatted="false">"I segnali che hanno interrotto il sonno del telefono, con il nome che usa il kernel."</string>
+    <string name="alarms" formatted="false">"Sveglie"</string>
+    <string name="causes" formatted="false">"Cause"</string>
+    <string name="with_the_screen_off_the_phone_stayed_awa" formatted="false">"A schermo spento il telefono è rimasto sveglio "</string>
+    <string name="of_the_time" formatted="false">"% del tempo."</string>
+    <string name="mostly" formatted="false">"soprattutto "</string>
+    <string name="alarm" formatted="false">"sveglia"</string>
+    <string name="alarms_2" formatted="false">"sveglie"</string>
+    <string name="col_time" formatted="false">"volta"</string>
+    <string name="col_times_2" formatted="false">"volte"</string>
+    <string name="sleep_aborted_before_it_started" formatted="false">"Sonno interrotto prima di cominciare"</string>
+    <string name="modem_mobile_network" formatted="false">"Modem, rete mobile"</string>
+    <string name="sensor_processor_scp" formatted="false">"Processore dei sensori (SCP)"</string>
+    <string name="system_clock" formatted="false">"Orologio di sistema"</string>
+    <string name="other_signal" formatted="false">"Altro segnale"</string>
+    <string name="back" formatted="false">"‹ Indietro"</string>
+    <string name="of_a_full_battery" formatted="false">"% di una batteria piena\n"</string>
+    <string name="of_all_usage" formatted="false">"% di tutto il consumo"</string>
+    <string name="what_it_used" formatted="false">"Che cosa ha usato"</string>
+    <string name="col_on" formatted="false">"acceso"</string>
+    <string name="col_off" formatted="false">"spento"</string>
+    <string name="total_2" formatted="false">"totale"</string>
+    <string name="on_and_off_refer_to_the_screen_the_total" formatted="false">"Acceso e spento si riferiscono allo schermo. Il totale comprende anche il tempo in carica."</string>
+    <string name="what_state_it_was_in" formatted="false">"In che stato era"</string>
+    <string name="col_time_2" formatted="false">"tempo"</string>
+    <string name="in_the_foreground" formatted="false">"In primo piano"</string>
+    <string name="service_with_a_notification" formatted="false">"Servizio attivo con notifica"</string>
+    <string name="in_background_2" formatted="false">"In background"</string>
+    <string name="idle_in_memory" formatted="false">"Ferma in memoria"</string>
+    <string name="screen_usage_is_not_split_among_these_st" formatted="false">"Lo schermo non è diviso tra questi stati: è il motivo per cui la somma è più bassa del totale."</string>
+    <string name="the_system_has_no_data_for_this_app" formatted="false">"Il sistema non ha dati per questa app."</string>
+    <string name="network" formatted="false">"Rete"</string>
+    <string name="received" formatted="false">"ricevuti"</string>
+    <string name="sent" formatted="false">"inviati"</string>
+    <string name="mobile_radio_on" formatted="false">"Radio mobile accesa"</string>
+    <string name="what_keeps_it_awake" formatted="false">"Che cosa la tiene sveglia"</string>
+    <string name="scheduled_alarms" formatted="false">"Sveglie programmate"</string>
+    <string name="background_jobs" formatted="false">"Lavori in background"</string>
+    <string name="processes_cpu_time" formatted="false">"Processi, tempo di CPU"</string>
+    <string name="and" formatted="false">"e altri "</string>
+    <string name="smaller_ones" formatted="false">" più piccoli"</string>
+    <string name="with_screen_on" formatted="false">"A schermo acceso"</string>
+    <string name="with_screen_off" formatted="false">"A schermo spento"</string>
+    <string name="the_system_does_not_attribute_it_to_any" formatted="false">"Il sistema non lo attribuisce a nessuna app."</string>
+    <string name="apps_that_used_it" formatted="false">"Le app che l\'hanno usato"</string>
+    <string name="legend" formatted="false">"Legenda: "</string>
+    <string name="an_estimate_right_away" formatted="false">"Una stima, subito"</string>
+    <string name="the_app_measures_how_much_charge_is_used" formatted="false">"L\'app misura quanta carica se ne va e la divide tra le app che usi. Serve l\'accesso ai dati di utilizzo: nell\'elenco che si apre, attiva «Batteria»."</string>
+    <string name="open_settings" formatted="false">"Apri le impostazioni"</string>
+    <string name="full_data" formatted="false">"I dati completi"</string>
+    <string name="the_mah_android_counts_for_every_app_and" formatted="false">"I mAh misurati da Android per ogni app e componente, e chi tiene sveglio il telefono. Si attivano una volta sola da un computer, senza root."</string>
+    <string name="how_to_turn_it_on" formatted="false">"Come si attivano"</string>
+    <string name="now_and_history_work_without_it_too" formatted="false">"Adesso e Storico funzionano anche senza."</string>
+    <string name="full_data_2" formatted="false">"Dati completi"</string>
+    <string name="android_already_counts_the_mah_used_by_e" formatted="false">"Android tiene già il conto dei mAh di ogni app e di ogni componente, ma lo mostra solo a chi riceve un permesso dal computer. Si fa una volta sola e non serve il root."</string>
+    <string name="n_1_on_the_phone" formatted="false">"1. Sul telefono"</string>
+    <string name="in_settings_under_about_phone_tap_the_bu" formatted="false">"Nelle Impostazioni, in «Informazioni sul telefono», tocca sette volte il numero di build. Poi, in «Opzioni sviluppatore», attiva «Debug USB»."</string>
+    <string name="xiaomi_redmi_and_poco_also_turn_on_usb_d" formatted="false">"Xiaomi, Redmi e Poco: attiva anche «Debug USB (Impostazioni di sicurezza)». Oppo, OnePlus e realme: attiva «Disattiva monitoraggio autorizzazioni»."</string>
+    <string name="n_2_on_the_computer" formatted="false">"2. Sul computer"</string>
+    <string name="install_android_platform_tools_connect_t" formatted="false">"Installa Android Platform Tools, collega il telefono con il cavo, accetta la richiesta che compare sullo schermo ed esegui questo comando:"</string>
+    <string name="copy_the_command" formatted="false">"Copia il comando"</string>
+    <string name="n_3_check" formatted="false">"3. Controllo"</string>
+    <string name="granted" formatted="false">"concesso"</string>
+    <string name="missing" formatted="false">"manca"</string>
+    <string name="the_app_cannot_use_the_internet_what_it" formatted="false">"L\'app non può usare Internet: quello che legge resta nel telefono."</string>
+    <string name="from" formatted="false">"Da "</string>
+    <string name="on_app" formatted="false">" su "</string>
+    <string name="out_of" formatted="false">" su "</string>
+    <string name="which_is" formatted="false">", il "</string>
+    <string name="days">" g"</string>
+    <string name="average_current_while_discharging">"Corrente media in scarica, mA"</string>
+    <string name="and_one_more">" e un altro"</string>
+</resources>
