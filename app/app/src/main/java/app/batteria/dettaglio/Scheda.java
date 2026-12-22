@@ -1,10 +1,13 @@
 package app.batteria.dettaglio;
 
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,8 +54,52 @@ final class Scheda {
         g = gruppo();
         for (String p : Dati.PERMESSI) g.addView(Pezzi.riga(c, false, p, p.equals("PACKAGE_USAGE_STATS") && Stima.accesso(c) || Dati.concesso(c, p) ? T.s(R.string.granted) : T.s(R.string.missing)));
         g.addView(Pezzi.azione(c, Dati.leggo ? T.s(R.string.reading) : T.s(R.string.refresh), () -> Dati.aggiorna(c, true)));
-        l.addView(Pezzi.nota(c, T.s(R.string.the_app_cannot_use_the_internet_what_it)));
+        l.addView(Pezzi.nota(c, T.s(R.string.what_the_app_reads_stays_on_the_phone)));
         l.addView(new View(c), new LinearLayout.LayoutParams(1, Stile.dp(32)));
+    }
+
+    /** La versione installata, quella nuova se c'è, e l'interruttore del controllo. */
+    void aggiornamenti(Runnable chiudi) {
+        indietro(chiudi);
+        titolo(T.s(R.string.updates), "", null);
+        String nuova = Aggiorna.nuova(c);
+        Aggiorna.Stato s = Aggiorna.stato;
+        if (nuova != null) {
+            l.addView(Pezzi.capo(c, String.format(T.s(R.string.version_available), nuova)));
+            Pezzi.Gruppo g = gruppo();
+            boolean scarico = s == Aggiorna.Stato.SCARICO;
+            TextView fai = Pezzi.azione(c, scarico ? String.format(T.s(R.string.downloading), Aggiorna.percento)
+                    : T.s(Aggiorna.pronta() ? R.string.install : R.string.update) + ", " + F.dati(Aggiorna.peso(c)), () -> Aggiorna.aggiorna(c));
+            fai.setEnabled(!scarico);
+            if (scarico) fai.setTextColor(Stile.testo2);
+            g.addView(fai);
+            g.addView(Pezzi.azione(c, T.s(R.string.what_changed), () -> pagina(Aggiorna.PAGINA + "/tag/v" + nuova)));
+            if (!Aggiorna.saltata(c)) g.addView(Pezzi.azione(c, T.s(R.string.skip_this_version), () -> Aggiorna.salta(c)));
+            l.addView(Pezzi.nota(c, T.s(R.string.the_first_time_android_asks)));
+        }
+        View spazio = new View(c);
+        l.addView(spazio, new LinearLayout.LayoutParams(1, Stile.dp(nuova == null ? 6 : 12)));
+        Pezzi.Gruppo g = gruppo();
+        g.addView(Pezzi.riga(c, false, T.s(R.string.installed_version), Aggiorna.installata(c)));
+        g.addView(Pezzi.riga(c, false, T.s(R.string.last_check), Aggiorna.ultimo(c) == 0 ? T.s(R.string.never) : F.quando(Aggiorna.ultimo(c))));
+        boolean cerco = s == Aggiorna.Stato.CERCO;
+        TextView ora = Pezzi.azione(c, T.s(cerco ? R.string.checking : R.string.check_now), () -> Aggiorna.cerca(c, true));
+        ora.setEnabled(!cerco);
+        if (cerco) ora.setTextColor(Stile.testo2);
+        g.addView(ora);
+        if (Aggiorna.errore != 0) {
+            l.addView(Pezzi.nota(c, T.s(Aggiorna.errore)));
+            gruppo().addView(Pezzi.azione(c, T.s(R.string.open_the_download_page), () -> pagina(Aggiorna.PAGINA)));
+        } else if (nuova == null && Aggiorna.ultimo(c) > 0 && !cerco) l.addView(Pezzi.nota(c, T.s(R.string.you_have_the_latest_version)));
+        g = gruppo();
+        g.addView(new Pezzi.Interruttore(c, T.s(R.string.check_automatically), Aggiorna.attivo(c), si -> Aggiorna.attivo(c, si)));
+        l.addView(Pezzi.nota(c, T.s(R.string.once_a_day_when_you_open_it)));
+        l.addView(new View(c), new LinearLayout.LayoutParams(1, Stile.dp(32)));
+    }
+
+    private void pagina(String url) {
+        try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (ActivityNotFoundException e) { android.util.Log.w(Dati.T, "nessun browser", e); }
     }
 
     private String comando() {

@@ -4,7 +4,7 @@
 
 Battery is an Android app that shows where your phone's charge goes: how many mAh each app and each component used, with the screen on and off, and what keeps the phone awake while you are not using it.
 
-It works on any phone with Android 10 or later. No account, no ads, and no Internet permission: everything it reads stays on the phone.
+It works on any phone with Android 10 or later. No account and no ads: everything it reads stays on the phone. It uses the Internet only to look for updates, and you can turn that off.
 
 <p>
   <a href="https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk"><img src="grafica/pulsanti/en-scarica.png" height="56" alt="Download the APK"></a>
@@ -36,12 +36,18 @@ The interface is in English and Italian, in light and dark.
 
 ### Automatic updates
 
-Battery cannot use the Internet, so it does not look for updates itself. [Obtainium](https://github.com/ImranR98/Obtainium), a free and open-source app, can do it: it checks this page, tells you when a new version is out and installs it, after your confirmation where Android asks for it.
+From version 1.2, Battery updates itself: when you open it, at most once a day, it asks GitHub for the latest version. If there is a new one, a notice appears: tap **Update**, and the app downloads it, checks it and hands it to Android, which asks you to confirm. The first time, Android also asks you to let Battery install apps.
+
+You can turn the check off in **Now › Updates**. When it is off, Battery uses the Internet only if you tap "Check now" or "Update".
+
+If you have version 1.1, install the new one over it by hand, just once. Updates keep your history and permissions.
+
+#### With Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) is an alternative: a free and open-source app that keeps other apps up to date too. It checks this page and tells you about a new version even when Battery is closed.
 
 1. Install Obtainium from [its website](https://obtainium.imranr.dev/).
 2. On the phone, tap [Add Battery to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/antoniocassanoo/batteria) and confirm.
-
-Updates keep your history and permissions.
 
 ## Three levels of detail
 
@@ -70,7 +76,7 @@ The permissions survive restarts and app updates. You can turn USB debugging off
 - Full data comes from Android's own battery statistics. How detailed they are depends on the Android version and on the phone maker: older versions do not split usage between screen on and off, and some phones do not report every component.
 - Android restarts its statistics after a full charge. History keeps the app's own readings too, one about every 15 minutes, taken when the phone is already awake.
 - The estimate only counts apps while they are on screen. Everything else goes under "Screen off and system".
-- Tested on a phone with Android 17 and on emulators with Android 11, 12 and 14.
+- Tested on a phone with Android 17 and on emulators with Android 11, 12, 14 and 16.
 
 ## Permissions
 
@@ -80,6 +86,8 @@ The permissions survive restarts and app updates. You can turn USB debugging off
 | `PACKAGE_USAGE_STATS` | Know which app was on screen, and when |
 | `QUERY_ALL_PACKAGES` | Show app names and icons |
 | `RECEIVE_BOOT_COMPLETED` | Resume the 15-minute readings after a restart |
+| `INTERNET` | Ask GitHub for the latest version and download it. No battery data is sent |
+| `REQUEST_INSTALL_PACKAGES` | Hand the new version to Android, which asks you to confirm |
 
 ## Build
 

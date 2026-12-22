@@ -80,6 +80,21 @@ public class Foto extends BroadcastReceiver {
             a.setBackgroundColor(Stile.fondo);
             new Scheda(c, a).attiva(() -> { });
             scatta(c, a, 0, s + "attiva");
+            for (int j = 0; j < (esempio ? 2 : 1); j++) { // la pagina degli aggiornamenti; con una versione nuova solo nell'esempio
+                if (j == 1) Aggiorna.trovata(c, "9.9", "", "", 167000);
+                LinearLayout q = Pezzi.colonna(c);
+                q.setBackgroundColor(Stile.fondo);
+                new Scheda(c, q).aggiornamenti(() -> { });
+                scatta(c, q, 0, s + "versioni" + j);
+            }
+            if (esempio) {
+                MainActivity.Schermata p = new SchermoAdesso(c);
+                ((SchermoAdesso) p).mostra(x);
+                LinearLayout q = foglio(c, 0, p.vista());
+                q.addView(new Pezzi.Avviso(c), 1);
+                scatta(c, q, H, s + "avviso");
+                Aggiorna.trovata(c, "0", "", "", 0);
+            }
             boolean pieno = Dati.completo;
             Consumi tieni = Dati.consumi;
             Dati.consumi = null; Dati.completo = false;

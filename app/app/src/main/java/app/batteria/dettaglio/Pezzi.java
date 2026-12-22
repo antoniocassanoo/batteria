@@ -19,7 +19,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
 /** I pezzi piccoli usati da più schermate. */
@@ -91,12 +93,7 @@ final class Pezzi {
             t.addView(a);
             t.addView(sotto = Stile.testo(c, "", Stile.corpo, 13, Stile.testo2));
             addView(t, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            rileggi = Stile.testo(c, T.s(R.string.refresh), Stile.corpo, 16, Stile.accento);
-            rileggi.setGravity(Gravity.CENTER);
-            rileggi.setMinHeight(Stile.dp(48)); rileggi.setMinWidth(Stile.dp(48));
-            rileggi.setPadding(Stile.dp(12), 0, Stile.dp(12), 0);
-            rileggi.setOnClickListener(v -> Dati.aggiorna(c, true));
-            addView(rileggi);
+            addView(rileggi = comando(c, T.s(R.string.refresh), () -> Dati.aggiorna(c, true)));
             stato();
         }
         void stato() {
@@ -104,6 +101,81 @@ final class Pezzi {
             rileggi.setEnabled(!Dati.leggo);
             rileggi.setTextColor(Dati.leggo ? Stile.testo2 : Stile.accento);
             sotto.setText(periodo());
+        }
+    }
+
+    /** Una parola da toccare, nel colore d'accento. */
+    static TextView comando(Context c, String s, Runnable f) {
+        TextView t = Stile.testo(c, s, Stile.corpo, 16, Stile.accento);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(Stile.dp(48)); t.setMinWidth(Stile.dp(48));
+        t.setPadding(Stile.dp(12), 0, Stile.dp(12), 0);
+        t.setAccessibilityDelegate(ruolo(() -> false));
+        t.setOnClickListener(v -> f.run());
+        return t;
+    }
+
+    /** La striscia sopra la barra quando c'è una versione nuova: il testo apre la pagina, il comando la installa. */
+    static final class Avviso extends LinearLayout {
+        private final TextView nome, sotto, fai;
+        Avviso(Context c) {
+            super(c);
+            setGravity(Gravity.CENTER_VERTICAL);
+            GradientDrawable d = new GradientDrawable();
+            d.setColor(Stile.carta); d.setCornerRadius(14 * Stile.dp);
+            setBackground(d); setClipToOutline(true);
+            LayoutParams p = largo();
+            p.setMargins(Stile.dp(16), Stile.dp(6), Stile.dp(16), Stile.dp(10));
+            setLayoutParams(p);
+            LinearLayout t = colonna(c);
+            t.setPadding(Stile.dp(16), Stile.dp(10), Stile.dp(4), Stile.dp(10));
+            t.addView(nome = Stile.testo(c, "", Stile.medio, 16, Stile.testo));
+            t.addView(sotto = Stile.testo(c, "", Stile.corpo, 13, Stile.testo2));
+            t.setForeground(premuto());
+            t.setAccessibilityDelegate(ruolo(() -> false));
+            t.setOnClickListener(v -> Dettaglio.apriAggiornamenti(c));
+            addView(t, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            addView(fai = comando(c, "", () -> Aggiorna.aggiorna(c)));
+            fai.setTypeface(Stile.forte);
+            aggiorna();
+        }
+        void aggiorna() {
+            String v = Aggiorna.daMostrare(getContext());
+            setVisibility(v == null ? GONE : VISIBLE);
+            if (v == null) return;
+            nome.setText(String.format(T.s(R.string.version_available), v));
+            boolean scarico = Aggiorna.stato == Aggiorna.Stato.SCARICO;
+            sotto.setText(scarico ? String.format(T.s(R.string.downloading), Aggiorna.percento)
+                    : Aggiorna.errore != 0 ? T.s(Aggiorna.errore) : F.dati(Aggiorna.peso(getContext())));
+            fai.setText(T.s(Aggiorna.pronta() ? R.string.install : R.string.update));
+            fai.setEnabled(!scarico);
+            fai.setTextColor(scarico ? Stile.testo2 : Stile.accento);
+        }
+    }
+
+    /** Una riga con l'interruttore a destra: si tocca tutta. Disegnato qui, così acceso e spento si distinguono su ogni telefono. */
+    static final class Interruttore extends CompoundButton {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Interruttore(Context c, String s, boolean acceso, java.util.function.Consumer<Boolean> f) {
+            super(c);
+            setText(s); setTypeface(Stile.corpo); setTextSize(16); setTextColor(Stile.testo);
+            setGravity(Gravity.CENTER_VERTICAL);
+            setPadding(Stile.dp(16), Stile.dp(8), Stile.dp(80), Stile.dp(8));
+            setMinHeight(Stile.dp(52));
+            setForeground(premuto());
+            setClickable(true); setFocusable(true);
+            setChecked(acceso);
+            setLayoutParams(largo());
+            setOnCheckedChangeListener((v, si) -> f.accept(si));
+        }
+        @Override public CharSequence getAccessibilityClassName() { return Switch.class.getName(); }
+        @Override protected void onDraw(Canvas c) {
+            super.onDraw(c);
+            float d = Stile.dp, m = getHeight() / 2f, fine = getWidth() - 16 * d, da = fine - 50 * d;
+            p.setColor(isChecked() ? Stile.accento : Stile.altro);
+            c.drawRoundRect(da, m - 15 * d, fine, m + 15 * d, 15 * d, 15 * d, p);
+            p.setColor(0xFFFFFFFF);
+            c.drawCircle(isChecked() ? fine - 15 * d : da + 15 * d, m, 12.5f * d, p);
         }
     }
 

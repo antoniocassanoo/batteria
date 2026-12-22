@@ -15,11 +15,16 @@ public class Dettaglio extends Activity implements Dati.Ascolto {
 
     static void apriAttiva(Context c) { c.startActivity(new Intent(c, Dettaglio.class).putExtra("attiva", true)); }
 
+    static void apriAggiornamenti(Context c) { c.startActivity(new Intent(c, Dettaglio.class).putExtra("aggiornamenti", true)); }
+
     private LinearLayout l;
+    private boolean versioni;
+    private final Runnable versione = this::cambiato;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Stile.prepara(this);
+        versioni = getIntent().getBooleanExtra("aggiornamenti", false);
         ScrollView s = new ScrollView(this);
         s.setClipToPadding(false);
         l = Pezzi.colonna(this);
@@ -32,10 +37,16 @@ public class Dettaglio extends Activity implements Dati.Ascolto {
         cambiato();
     }
 
-    @Override protected void onResume() { super.onResume(); Dati.ascolta(this); Dati.aggiorna(this, false); }
-    @Override protected void onPause() { Dati.lascia(this); super.onPause(); }
+    @Override protected void onResume() {
+        super.onResume();
+        if (versioni) { Aggiorna.ascolta(this, versione); cambiato(); }
+        else { Dati.ascolta(this); Dati.aggiorna(this, false); }
+    }
+
+    @Override protected void onPause() { Aggiorna.lascia(this, versione); Dati.lascia(this); super.onPause(); }
 
     @Override public void cambiato() {
+        if (versioni) { new Scheda(this, l).aggiornamenti(this::finish); return; }
         if (getIntent().getBooleanExtra("attiva", false)) { new Scheda(this, l).attiva(this::finish); return; }
         new Scheda(this, l).riempi(getIntent().getStringExtra("componente"), getIntent().getIntExtra("uid", 0), this::finish);
     }

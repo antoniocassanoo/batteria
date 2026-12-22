@@ -180,7 +180,7 @@
     <string name="n_3_check" formatted="false">"3. Check"</string>
     <string name="granted" formatted="false">"granted"</string>
     <string name="missing" formatted="false">"missing"</string>
-    <string name="the_app_cannot_use_the_internet_what_it" formatted="false">"The app cannot use the Internet: what it reads stays on the phone."</string>
+    <string name="what_the_app_reads_stays_on_the_phone" formatted="false">"What the app reads stays on the phone."</string>
     <string name="from" formatted="false">"From "</string>
     <string name="on_app" formatted="false">" on "</string>
     <string name="out_of" formatted="false">" of "</string>
@@ -188,4 +188,25 @@
     <string name="days">" d"</string>
     <string name="average_current_while_discharging">"Average current while discharging, mA"</string>
     <string name="and_one_more">" and one more"</string>
+    <string name="updates" formatted="false">"Updates"</string>
+    <string name="update" formatted="false">"Update"</string>
+    <string name="install" formatted="false">"Install"</string>
+    <string name="version_available" formatted="false">"Version %s is available"</string>
+    <string name="downloading" formatted="false">"Downloading… %d%%"</string>
+    <string name="checking" formatted="false">"Checking…"</string>
+    <string name="check_now" formatted="false">"Check now"</string>
+    <string name="check_automatically" formatted="false">"Check automatically"</string>
+    <string name="installed_version" formatted="false">"Installed version"</string>
+    <string name="last_check" formatted="false">"Last check"</string>
+    <string name="never" formatted="false">"never"</string>
+    <string name="you_have_the_latest_version" formatted="false">"You have the latest version."</string>
+    <string name="what_changed" formatted="false">"What\'s new"</string>
+    <string name="skip_this_version" formatted="false">"Skip this version"</string>
+    <string name="open_the_download_page" formatted="false">"Open the download page"</string>
+    <string name="check_failed" formatted="false">"Could not reach GitHub. Check the connection and try again."</string>
+    <string name="download_failed" formatted="false">"The download did not complete. Try again."</string>
+    <string name="install_failed" formatted="false">"Android did not install the update. You can download it from the page."</string>
+    <string name="the_first_time_android_asks" formatted="false">"The first time, Android asks you to let Battery install apps. History and permissions stay as they are."</string>
+    <string name="once_a_day_when_you_open_it" formatted="false">"When you open it, at most once a day, the app asks GitHub for the latest version number. Battery data never leaves the phone. When this is off, it uses the Internet only if you tap “Check now” or “Update”."</string>
+    <string name="allow_first" formatted="false">"Allow Battery to install apps, then tap “Install”."</string>
 </resources>

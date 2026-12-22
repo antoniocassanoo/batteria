@@ -19,6 +19,8 @@ public class MainActivity extends Activity implements Dati.Ascolto {
     private final Schermata[] schermate = new Schermata[5];
     private FrameLayout foglio;
     private Pezzi.Barra barra;
+    private Pezzi.Avviso avviso;
+    private final Runnable versione = () -> avviso.aggiorna();
     private boolean davanti;
 
     @Override protected void onCreate(Bundle b) {
@@ -30,6 +32,8 @@ public class MainActivity extends Activity implements Dati.Ascolto {
         radice.setBackgroundColor(Stile.fondo);
         foglio = new FrameLayout(this);
         radice.addView(foglio, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        avviso = new Pezzi.Avviso(this);
+        radice.addView(avviso);
         barra = new Pezzi.Barra(this, nomi(), this::apri);
         radice.addView(barra, Pezzi.largo());
         setContentView(radice);
@@ -66,6 +70,9 @@ public class MainActivity extends Activity implements Dati.Ascolto {
         davanti = true;
         Dati.ascolta(this);
         Dati.aggiorna(this, false);
+        Aggiorna.ascolta(this, versione);
+        Aggiorna.cerca(this, false);
+        avviso.aggiorna();
         schermate[aperta].inVista(true);
     }
 
@@ -73,6 +80,7 @@ public class MainActivity extends Activity implements Dati.Ascolto {
         davanti = false;
         schermate[aperta].inVista(false);
         Dati.lascia(this);
+        Aggiorna.lascia(this, versione);
         super.onPause();
     }
 
