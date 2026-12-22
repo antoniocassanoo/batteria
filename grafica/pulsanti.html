@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset="utf-8">
+<!-- I pulsanti del README. python prove/pulsanti.py apre questa pagina una volta per pulsante e ne salva l'immagine. -->
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:transparent}
+a{display:none;align-items:center;gap:14px;height:64px;width:max-content;border-radius:16px;padding:0 24px 0 20px;color:#fff;font:700 20px/1.15 "Schibsted Grotesk",sans-serif;background:#323b4f}
+a.p{background:#0064d6}
+small{display:block;font-weight:500;font-size:13.5px;margin-top:3px;color:#ffffffd9}
+svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+<body></body>
+<script>
+const ICONE = {
+  scarica: '<path d="M12 3.5v11M7.2 10l4.8 4.8L16.8 10M4 19.5h16"/>',
+  completi: '<rect x="2.5" y="7" width="17" height="10" rx="2.8"/><path d="M22 10.8v2.4M6.2 10.4v3.2M9.6 10.4v3.2M13 10.4v3.2"/>',
+  versioni: '<path d="M4 6h16M4 12h16M4 18h10"/>'
+};
+const TESTI = {
+  en: {scarica: ['Download the APK', 'For Android 10 or later'], completi: ['Turn on full data', 'One command, no root'], versioni: ['All versions', 'What changed in each']},
+  it: {scarica: ["Scarica l'APK", 'Per Android 10 o successivo'], completi: ['Attiva i dati completi', 'Un comando, senza root'], versioni: ['Tutte le versioni', 'Le novità di ognuna']}
+};
+const [lingua, k] = location.hash.slice(1).split('-');
+const [t, s] = TESTI[lingua][k];
+document.body.innerHTML = `<a style="display:flex" class="${k == 'scarica' ? 'p' : ''}"><svg viewBox="0 0 24 24">${ICONE[k]}</svg><span>${t}<small>${s}</small></span></a>`;
+</script>

@@ -6,6 +6,12 @@ Battery is an Android app that shows where your phone's charge goes: how many mA
 
 It works on any phone with Android 10 or later. No account, no ads, and no Internet permission: everything it reads stays on the phone.
 
+<p>
+  <a href="https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk"><img src="grafica/pulsanti/en-scarica.png" height="56" alt="Download the APK"></a>
+  <a href="#turn-on-full-data"><img src="grafica/pulsanti/en-completi.png" height="56" alt="Turn on full data"></a>
+  <a href="https://github.com/antoniocassanoo/batteria/releases"><img src="grafica/pulsanti/en-versioni.png" height="56" alt="All versions"></a>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="grafica/schermate/en-scuro.webp">
   <img alt="The five screens: Now, Apps, Components, History, Wakeups" src="grafica/schermate/en-chiaro.webp">
@@ -25,7 +31,7 @@ The interface is in English and Italian, in light and dark.
 
 ## Install
 
-Download the APK from the [latest release](../../releases/latest), open it on the phone and allow the installation.
+[Download the APK](https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk) from the phone, open it and allow the installation. The link always gives the latest version.
 
 ## Three levels of detail
 
