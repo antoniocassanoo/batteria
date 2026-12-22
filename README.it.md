@@ -8,7 +8,7 @@ Funziona su qualsiasi telefono con Android 10 o successivo. Niente account, nien
 
 <p>
   <a href="https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk"><img src="grafica/pulsanti/it-scarica.png" height="56" alt="Scarica l'APK"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/antoniocassanoo/batteria"><img src="grafica/pulsanti/it-aggiorna.png" height="56" alt="Aggiornamenti automatici con Obtainium"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/antoniocassanoo/batteria"><img src="grafica/pulsanti/it-aggiorna.png" height="56" alt="Aggiornamenti automatici con Obtainium"></a><br>
   <a href="#attivare-i-dati-completi"><img src="grafica/pulsanti/it-completi.png" height="56" alt="Attiva i dati completi"></a>
   <a href="https://github.com/antoniocassanoo/batteria/releases"><img src="grafica/pulsanti/it-versioni.png" height="56" alt="Tutte le versioni"></a>
 </p>
