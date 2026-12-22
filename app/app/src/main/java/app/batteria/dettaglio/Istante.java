@@ -46,7 +46,7 @@ final class Istante {
         boolean valida = i0 != Long.MIN_VALUE && i0 != Integer.MIN_VALUE;
         if (valida && i0 != 0) vista = true;
         x.haCorrente = valida && vista;
-        x.ma = valida ? corrente(c, Math.abs(i0), x.carica) : 0;
+        x.ma = valida ? corrente(c, Math.abs(i0), x.carica || x.presa != 0) : 0;
         try {
             if (x.carica) x.stimaMs = Math.max(0, b.computeChargeTimeRemaining());
             else if (Build.VERSION.SDK_INT >= 31) {
@@ -59,12 +59,16 @@ final class Istante {
 
     /**
      * Android chiede i µA, ma alcuni telefoni danno i mA. A schermo acceso e in scarica nessun telefono scende sotto i 10 mA:
-     * un numero più piccolo di 10 000 in quel momento può essere solo in mA. La risposta si ricorda.
+     * un numero più piccolo di 10 000 in quel momento può essere solo in mA. La risposta si ricorda, ma un valore oltre 20 000
+     * la corregge: 20 A non li dà nessun telefono.
      */
-    private static double corrente(Context c, long v, boolean carica) {
+    private static double corrente(Context c, long v, boolean attaccato) {
         SharedPreferences p = c.getSharedPreferences("telefono", Context.MODE_PRIVATE);
         if (unita < 0) unita = p.getInt("unita", IGNOTA);
-        if (unita == IGNOTA && v > 0 && !carica && c.getSystemService(PowerManager.class).isInteractive()) {
+        if (unita != MICRO && v >= 20000) {
+            unita = MICRO;
+            p.edit().putInt("unita", unita).apply();
+        } else if (unita == IGNOTA && v > 0 && !attaccato && c.getSystemService(PowerManager.class).isInteractive()) {
             unita = v < 10000 ? MILLI : MICRO;
             p.edit().putInt("unita", unita).apply();
         }

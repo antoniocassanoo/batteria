@@ -54,7 +54,7 @@ I permessi restano dopo un riavvio e dopo gli aggiornamenti dell'app. Finito, pu
 - I dati completi vengono dalle statistiche della batteria di Android. Il dettaglio dipende dalla versione di Android e dal produttore: le versioni più vecchie non dividono tra schermo acceso e spento, e alcuni telefoni non riportano tutti i componenti.
 - Android azzera le sue statistiche dopo una carica completa. Lo Storico conserva anche le letture dell'app, una ogni 15 minuti circa, fatte quando il telefono è già sveglio.
 - La stima conta le app solo mentre sono sullo schermo. Tutto il resto va sotto «Schermo spento e sistema».
-- Provata su un telefono con Android 17 e su emulatori con Android 12 e 14.
+- Provata su un telefono con Android 17 e su emulatori con Android 11, 12 e 14.
 
 ## Permessi
 

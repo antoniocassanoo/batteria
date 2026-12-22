@@ -90,6 +90,9 @@ final class Dati {
         // «-c» e non «--checkin»: quest'ultimo cancella le statistiche completate vecchie.
         Registro g;
         try (BufferedReader r = apri("-c")) { g = Registro.leggi(r); }
+        // Dove il telefono non conta i mAh, la carica della storia si ricava dalla percentuale.
+        double piena = g.capacita > 0 ? g.capacita : Istante.capacita(c);
+        for (Registro.Punto p : g.punti) p.mah = (int) Math.round(Istante.carica(p.mah, p.livello, piena));
         if (x.app.isEmpty()) x = Consumi.daRegistro(g);
         if (x.app.isEmpty() && g.uid.isEmpty()) throw new IOException("batterystats: no data");
         for (Consumi.Uso u : x.app) Nomi.di(c, u.uid);

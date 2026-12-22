@@ -54,7 +54,7 @@ The permissions survive restarts and app updates. You can turn USB debugging off
 - Full data comes from Android's own battery statistics. How detailed they are depends on the Android version and on the phone maker: older versions do not split usage between screen on and off, and some phones do not report every component.
 - Android restarts its statistics after a full charge. History keeps the app's own readings too, one about every 15 minutes, taken when the phone is already awake.
 - The estimate only counts apps while they are on screen. Everything else goes under "Screen off and system".
-- Tested on a phone with Android 17 and on emulators with Android 12 and 14.
+- Tested on a phone with Android 17 and on emulators with Android 11, 12 and 14.
 
 ## Permissions
 

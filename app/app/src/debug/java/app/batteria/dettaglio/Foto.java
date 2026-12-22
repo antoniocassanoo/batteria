@@ -100,6 +100,9 @@ public class Foto extends BroadcastReceiver {
                 scatta(c, q, 0, s + "stimaapp");
             }
         }
+        android.widget.ImageView icona = new android.widget.ImageView(base);
+        icona.setImageDrawable(base.getPackageManager().getApplicationIcon(base.getPackageName()));
+        scatta(base, icona, W, "icona");
         Vivo.svuota();
         Stile.prepara(base);
     }
