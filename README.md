@@ -75,3 +75,7 @@ cd app
 ```
 
 The APK is in `app/app/build/outputs/apk/debug/`.
+
+## License
+
+[GPL-3.0](LICENSE): you can use, change and share the app; if you distribute a version of it, its source code must stay open under the same license.
