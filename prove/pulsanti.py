@@ -14,4 +14,4 @@ def fai(n):
     im.save(G / 'pulsanti' / f'{n}.png', optimize=True)
     return n, im.size
 with ThreadPoolExecutor(3) as e:
-    for r in e.map(fai, [f'{l}-{k}' for l in ('en', 'it') for k in ('scarica', 'completi', 'versioni')]): print(*r)
+    for r in e.map(fai, [f'{l}-{k}' for l in ('en', 'it') for k in ('scarica', 'aggiorna', 'completi', 'versioni')]): print(*r)

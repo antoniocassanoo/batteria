@@ -8,6 +8,7 @@ Funziona su qualsiasi telefono con Android 10 o successivo. Niente account, nien
 
 <p>
   <a href="https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk"><img src="grafica/pulsanti/it-scarica.png" height="56" alt="Scarica l'APK"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/antoniocassanoo/batteria"><img src="grafica/pulsanti/it-aggiorna.png" height="56" alt="Aggiornamenti automatici con Obtainium"></a>
   <a href="#attivare-i-dati-completi"><img src="grafica/pulsanti/it-completi.png" height="56" alt="Attiva i dati completi"></a>
   <a href="https://github.com/antoniocassanoo/batteria/releases"><img src="grafica/pulsanti/it-versioni.png" height="56" alt="Tutte le versioni"></a>
 </p>
@@ -32,6 +33,15 @@ L'interfaccia è in italiano e in inglese, chiara e scura.
 ## Installazione
 
 [Scarica l'APK](https://github.com/antoniocassanoo/batteria/releases/latest/download/batteria.apk) dal telefono, aprilo e consenti l'installazione. Il link dà sempre l'ultima versione.
+
+### Aggiornamenti automatici
+
+Batteria non può usare Internet, quindi non cerca da sola gli aggiornamenti. Può farlo [Obtainium](https://github.com/ImranR98/Obtainium), un'app gratuita e open source: controlla questa pagina, avvisa quando esce una versione nuova e la installa, dopo la tua conferma dove Android la chiede.
+
+1. Installa Obtainium dal [suo sito](https://obtainium.imranr.dev/).
+2. Dal telefono tocca [Aggiungi Batteria a Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/antoniocassanoo/batteria) e conferma.
+
+Gli aggiornamenti conservano lo storico e i permessi.
 
 ## Tre livelli di dettaglio
 
